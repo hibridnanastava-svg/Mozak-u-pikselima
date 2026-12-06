@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang='sr'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>Mozak u Pikselima - Kviz</title>
+  <style>
+    body {	
+      font-family: Arial, sans-serif;
+      background: #493A78;  
+      color: white;
+      margin: 0; padding: 20px;
+    }
+    .kontejner {
+      max-width: 700px; margin: 0 auto;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px; padding: 30px;
+    }
+    h1 { color: #faa500; text-align: center; }
+    .pitanje { background: rgba(255,255,255,0.15);
+               border-radius: 10px; padding: 20px; margin: 15px 0; }
+    button {
+      background: #1a7a4a; color: white; border: none;
+      padding: 10px 20px; border-radius: 8px;
+      cursor: pointer; margin: 5px; font-size: 15px;
+    }
+    button:hover { background: #e8732a; }
+    #rezultat { font-size: 24px; text-align: center;
+                margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class='kontejner'>
+    <h1>🧠 Mozak u Pikselima - Kviz</h1>
+    <p style='text-align:center'>Tim: 8_5</p>
+
+    <div class='pitanje' id='pit1'>
+      <h3>1. Šta važi za veštački neuron u poređenju sa biološkim neuronom?</h3>
+      <button onclick='odgovori(1,false)'>a) veštački neuron radi pomoću neurotransmitera </button>
+      <button onclick='odgovori(1,true)'>b) veštački neuron je znatno jednostavniji, matematički model biološkog neurona</button>
+      <button onclick='odgovori(1,false)'>c) veštački neuron je živa ćelija</button>
+      <button onclick='odgovori(1,false)'>d) veštački neuron je složeniji od biološkog</button>
+      <div id='fb1'></div>
+    </div>
+
+    <div class='pitanje' id='pit2'>
+      <h3>2. Kako rade veliki jezički modeli (kao što su četbotovi)?</h3>
+      <button onclick='odgovori(2,false)'>a) pretražuju svaki odgovor unapred napisan u tabeli</button>
+      <button onclick='odgovori(2,true)'>b)  generišu tekst na osnovu obrazaca i verovatnoća naučenih iz ogromne količine tekstova</button>
+      <button onclick='odgovori(2,false)'>c) razmišljaju i osećaju kao ljudi</button>
+      <button onclick='odgovori(2,false)'>d) kopiraju misli korisnika iz njegovog mozga</button>
+      <div id='fb2'></div>
+    </div>
+    <div class='pitanje' id='pit3'>
+      <h3>3. Kako se naziva osnovni gradivni i funkcionalni deo nervnog sistema?</h3>
+      <button onclick='odgovori(3,false)'>a) nefron</button>
+      <button onclick='odgovori(3,false)'>b) hepatocit</button>
+      <button onclick='odgovori(3,true)'>c) neuron</button>
+      <button onclick='odgovori(3,false)'>d) limfocit</button>
+      <div id='fb3'></div>
+    </div>
+    <div class='pitanje' id='pit4'>
+      <h3>4. Šta važi za brzinu prenosa signala?</h3>
+      <button onclick='odgovori(4,true)'>a) elektronski signali u računaru mnogo su brži od signala u neuronima</button>
+      <button onclick='odgovori(4,false)'>b) neuroni su brži od elektronskih kola u računaru</button>
+      <button onclick='odgovori(4,false)'>c) brzine su potpuno jednake</button>
+      <button onclick='odgovori(4,false)'>d) signali u mozgu putuju brzinom svetlosti</button>
+      <div id='fb4'></div>
+    </div>
+    <div class='pitanje' id='pit5'>
+      <h3>5.Šta je često tačno za učenje deteta i učenje veštačke inteligencije?</h3>
+      <button onclick='odgovori(5,false)'>a) nema nikakvih razlika u načinu učenja</button>
+      <button onclick='odgovori(5,false)'>b) dete mora da vidi milion primera za svaki pojam</button>
+      <button onclick='odgovori(5,false)'>c) veštačka inteligencija uvek uči iz jednog primera</button>
+      <button onclick='odgovori(5,true)'>d) dete često može da nauči novi pojam iz malo primera</button>
+      <div id='fb5'></div>
+    </div>
+    <div class='pitanje' id='pit6'>
+      <h3>6.Koja je glavna uloga procesora (CPU) u računaru?</h3>
+      <button onclick='odgovori(6,false)'>a) hlađenje računara</button>
+      <button onclick='odgovori(6,true)'>b) izvršavanje instrukcija programa</button>
+      <button onclick='odgovori(6,false)'>c) trajno čuvanje fotografija</button>
+      <button onclick='odgovori(6,false)'>d) prikazivanje slike na ekranu</button>
+      <div id='fb6'></div>
+    </div>
+
+
+
+
+    <!-- === KODER DODAJE NOVA PITANJA OVDE (kopirati gornji blok) === -->
+
+    <div style='text-align:center; margin-top:20px'>
+      <button onclick='prikaziRezultat()'
+              style='background:#e8732a; font-size:18px; padding:15px 30px'>
+        Vidi rezultat!
+      </button>
+    </div>
+    <div id='rezultat'></div>
+  </div>
+
+  <script>
+    // === KODER NE MENJA OVO - automatski radi ===
+    var poeni = 0;
+    var odgovoreno = {};
+
+    function odgovori(brPitanja, tacno) {
+      if (odgovoreno[brPitanja]) return;  // ne moze dvaput
+      odgovoreno[brPitanja] = true;
+      var fb = document.getElementById('fb' + brPitanja);
+      if (tacno) {
+        poeni++;
+        fb.innerHTML = '<p style="color:#90ee90">✅ Tacno!</p>';
+      } else {
+        fb.innerHTML = '<p style="color:#ff6b6b">❌ Nije tacno.</p>';
+      }
+    }
+
+    function prikaziRezultat() {
+      var ukupno = document.querySelectorAll('.pitanje').length;  // broji se automatski
+      var r = document.getElementById('rezultat');
+      if (poeni == ukupno) {
+        r.innerHTML = '🏆 ODLICNO! ' + poeni + '/' + ukupno + ' - Pravi naucnik!';
+        r.style.color = '#ffd700';
+      } else if (poeni >= ukupno/2) {
+        r.innerHTML = '👍 Dobro! ' + poeni + '/' + ukupno + ' - Ucis dobro!';
+        r.style.color = '#90ee90';
+      } else {
+        r.innerHTML = '🔁 ' + poeni + '/' + ukupno + ' - Ponovi gradivo!';
+        r.style.color = '#ff6b6b';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang='sr'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>Mozak u Pikselima - Kviz</title>
+  <style>
+    body {	
+      font-family: Arial, sans-serif;
+      background: #243B35;  
+      color: white;
+      margin: 0; padding: 20px;
+    }
+    .kontejner {
+      max-width: 700px; margin: 0 auto;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px; padding: 30px;
+    }
+    h1 { color: #438B70; text-align: center; }
+    .pitanje { background: rgba(255,255,255,0.15);
+               border-radius: 10px; padding: 20px; margin: 15px 0; }
+    button {
+      background: #F2C14E; color: white; border: none;
+      padding: 10px 20px; border-radius: 8px;
+      cursor: pointer; margin: 5px; font-size: 15px;
+    }
+    button:hover { background: #e8732a; }
+    #rezultat { font-size: 24px; text-align: center;
+                margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class='kontejner'>
+    <h1>🧠Naš kviz</h1>
+    <p style='text-align:center'>Tim: Osmaci</p>
+
+    <div class='pitanje' id='pit1'>
+      <h3>1.  Šta čini periferni nervni sistem?</h3>
+      <button onclick='odgovori(1,false)'>a) Mozak i kičmena moždina</button>
+      <button onclick='odgovori(1,true)'>b) Nervi i ganglije van centralnog nervnog sistema</button>
+      <button onclick='odgovori(1,false)'>c) Nervi centralnog nervnog sistema</button>
+      <button onclick='odgovori(1,false)'>d) Interneuroni centralnog nervnog sistema</button>
+      <div id='fb1'></div>
+    </div>
+
+    <div class='pitanje' id='pit2'>
+      <h3>2. Koja je osnovna uloga perifernog nervnog sistema?</h3>
+      <button onclick='odgovori(2,false)'>a) Obrada signala u mozgu</button>
+      <button onclick='odgovori(2,false)'>b) Prijem signala u centralnom nervnom sistemu </button>
+      <button onclick='odgovori(2,true)'>c) Povezivanje centralnog nervnog sistema sa ostatkom tela</button>
+      <button onclick='odgovori(2,false)'>d) Veza između interneurona</button>
+      <div id='fb2'></div>
+    </div>
+    <div class='pitanje' id='pit3'>
+      <h3>3. Kako mozak "uči"?</h3>
+      <button onclick='odgovori(3,true)'>a) Promenom jačine veza (sinapsi) između neurona (tzv. neuroplastičnost)</button>
+      <button onclick='odgovori(3,false)'>b) Tako što se u njega upisuju datoteke</button>
+      <button onclick='odgovori(3,false)'>c) Tako što se zamenjuju neuroni novim neuronima</button>
+      <button onclick='odgovori(3,false)'>d) Tako što se menja veličina lobanje</button>
+      <div id='fb3'></div>
+    </div>
+    <div class='pitanje' id='pit4'>
+      <h3>4. Kako veštačka neuronska mreža "uči"?</h3>
+      <button onclick='odgovori(4,false)'>a) Čitanjem udžbenika kao čovek</button>
+      <button onclick='odgovori(4,true)'>b) Podešavanjem brojčanih vrednosti veza, tzv. težinskih koeficijenata, tokom obučavanja na podacima</button>
+      <button onclick='odgovori(4,false)'>c) Pomoću hemijskih supstanci</button>
+      <button onclick='odgovori(4,false)'>d) Tako što sama sastavi nove delove hardvera</button>
+      <div id='fb4'></div>
+    </div>
+      <div class='pitanje' id='pit5'>
+      <h3>5. Šta važi za ljudsko pamćenje?</h3>
+      <button onclick='odgovori(5,false)'>a) Sećanje se uvek čuva nepromenjeno, kao datoteka na disku</button>
+      <button onclick='odgovori(5,false)'>b) Sećanja se čuvaju samo na jednom tačno određenom mestu u mozgu</button>
+      <button onclick='odgovori(5,false)'>c) Ljudi ne mogu da zaborave ništa što su naučili</button>
+      <button onclick='odgovori(5,true)'>d) Sećanje se pri prisećanju delimično rekonstruiše i može se izmeniti ili izobličiti</button>
+      <div id='fb5'></div>
+    </div>
+    <div class='pitanje' id='pit6'>
+      <h3>6. Kakva su današnja naučna saznanja o svesti kod veštačke inteligencije?</h3>
+      <button onclick='odgovori(6,false)'>a) Dokazano je da svi modeli imaju svest kao ljudi</button>
+      <button onclick='odgovori(6,true)'>b) Ne postoje naučni dokazi da aktuelni sistemi veštačke inteligencije imaju svest ili osećanja</button>
+      <button onclick='odgovori(6,false)'>c) Dokazano je da veštačka inteligencija oseća bol i radost</button>
+      <button onclick='odgovori(6,false)'>d) Veštačka inteligencija ima istu svest kao životinje</button>
+      <div id='fb6'></div>
+    </div>
+
+    <div style='text-align:center; margin-top:20px'>
+      <button onclick='prikaziRezultat()'
+              style='background:#e8732a; font-size:18px; padding:15px 30px'>
+        Vidi rezultat!
+      </button>
+    </div>
+    <div id='rezultat'></div>
+  </div>
+
+  <script>
+    // === KODER NE MENJA OVO - automatski radi ===
+    var poeni = 0;
+    var odgovoreno = {};
+
+    function odgovori(brPitanja, tacno) {
+      if (odgovoreno[brPitanja]) return;  // ne moze dvaput
+      odgovoreno[brPitanja] = true;
+      var fb = document.getElementById('fb' + brPitanja);
+      if (tacno) {
+        poeni++;
+        fb.innerHTML = '<p style="color:#90ee90">✅ Tacno!</p>';
+      } else {
+        fb.innerHTML = '<p style="color:#ff6b6b">❌ Nije tacno.</p>';
+      }
+    }
+
+    function prikaziRezultat() {
+      var ukupno = document.querySelectorAll('.pitanje').length;  // broji se automatski
+      var r = document.getElementById('rezultat');
+      if (poeni == ukupno) {
+        r.innerHTML = '🏆 ODLICNO! ' + poeni + '/' + ukupno + ' - Pravi naucnik!';
+        r.style.color = '#ffd700';
+      } else if (poeni >= ukupno/2) {
+        r.innerHTML = '👍 Dobro! ' + poeni + '/' + ukupno + ' - Ucis dobro!';
+        r.style.color = '#90ee90';
+      } else {
+        r.innerHTML = '🔁 ' + poeni + '/' + ukupno + ' - Ponovi gradivo!';
+        r.style.color = '#ff6b6b';
+      }
+    }
+  </script>
+</body>
+</html>

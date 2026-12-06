@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang='sr'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>Mozak u Pikselima - Kviz</title>
+  <style>
+    body {	
+      font-family: Arial, sans-serif;
+      background: #887325;  
+      color: white;
+      margin: 0; padding: 20px;
+    }
+    .kontejner {
+      max-width: 700px; margin: 0 auto;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px; padding: 30px;
+    }
+    h1 { color: #bbf500; text-align: center; }
+    .pitanje { background: rgba(255,255,255,0.15);
+               border-radius: 10px; padding: 20px; margin: 15px 0; }
+    button {
+      background: #a17a4a; color: white; border: none;
+      padding: 10px 20px; border-radius: 8px;
+      cursor: pointer; margin: 5px; font-size: 15px;
+    }
+    button:hover { background: #887320; }
+    #rezultat { font-size: 24px; text-align: center;
+                margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class='kontejner'>
+    <h1>🧠 Mozak u Pikselima - Kviz</h1>
+    <p style='text-align:center'>Tim: [TIM 4]</p>
+
+    <div class='pitanje' id='pit1'>
+      <h3>1. Šta predstavlja piksel na ekranu?</h3>
+      <button onclick='odgovori(1,false)'>a) deo mozga</button>
+      <button onclick='odgovori(1,true)'>b) najmanji element digitalne slike</button>
+      <button onclick='odgovori(1,false)'>c) nervni impuls</button>
+      <button onclick='odgovori(1,false)'>d) vrstu računara</button>
+      <div id='fb1'></div>
+    </div>
+
+    <div class='pitanje' id='pit2'>
+      <h3>2. Kako mozak uglavnom obrađuje informacije?</h3>
+      <button onclick='odgovori(2,true)'>a) paralelno, jer veliki broj neurona radi istovremeno</button>
+      <button onclick='odgovori(2,false)'>b) jedan po jedan korak, kao jednostavan kalkulator</button>
+      <button onclick='odgovori(2,false)'>c) samo u jednom delu mozga, dok su ostali delovi neaktivni</button>
+      <button onclick='odgovori(2,false)'>d) tako što čeka da odgovor stigne od receptora</button>
+      <div id='fb2'></div>
+    </div>
+    <div class='pitanje' id='pit3'>
+      <h3>3. Šta je zajedničko ljudskom mozgu i računaru?</h3>
+      <button onclick='odgovori(3,false)'>a) oboje imaju svest</button>
+      <button onclick='odgovori(3,false)'>b) oboje imaju neurone</button>
+      <button onclick='odgovori(3,true)'>c) oboje obrađuju informacije</button>
+      <button onclick='odgovori(3,false)'>d) oboje mogu da se oporave posle povrede</button>
+      <div id='fb3'></div>
+    </div>
+    <div class='pitanje' id='pit4'>
+      <h3>4. Koji brojni sistem koristi računar za obradu podataka?</h3>
+      <button onclick='odgovori(4,false)'>a) decimalni</button>
+      <button onclick='odgovori(4,false)'>b) rimski</button>
+      <button onclick='odgovori(4,true)'>c) binarni</button>
+      <button onclick='odgovori(4,false)'>d) istorijski</button>
+      <div id='fb4'></div>
+    </div>
+    <div class='pitanje' id='pit5'>
+      <h3>5. Zašto rezultate koje daje veštačka inteligencija treba proveravati?</h3>
+      <button onclick='odgovori(5,false)'>a) jer nema potrebe da se bilo šta proverava</button>
+      <button onclick='odgovori(5,true)'>b) jer može da pogreši ili da „izmisli” netačne informacije koje zvuče uverljivo</button>
+      <button onclick='odgovori(5,false)'>c) jer uvek daje tačne podatke</button>
+      <button onclick='odgovori(5,false)'>d) jer veštačka inteligencija zna sve što je ikada napisano</button>
+      <div id='fb5'></div>
+    </div>
+
+
+
+    <div style='text-align:center; margin-top:20px'>
+      <button onclick='prikaziRezultat()'
+              style='background:#e8732a; font-size:18px; padding:15px 30px'>
+        Vidi rezultat!
+      </button>
+    </div>
+    <div id='rezultat'></div>
+  </div>
+
+  <script>
+    // === KODER NE MENJA OVO - automatski radi ===
+    var poeni = 0;
+    var odgovoreno = {};
+
+    function odgovori(brPitanja, tacno) {
+      if (odgovoreno[brPitanja]) return;  // ne moze dvaput
+      odgovoreno[brPitanja] = true;
+      var fb = document.getElementById('fb' + brPitanja);
+      if (tacno) {
+        poeni++;
+        fb.innerHTML = '<p style="color:#90ee90">✅ Tacno!</p>';
+      } else {
+        fb.innerHTML = '<p style="color:#ff6b6b">❌ Nije tacno.</p>';
+      }
+    }
+
+    function prikaziRezultat() {
+      var ukupno = document.querySelectorAll('.pitanje').length;  // broji se automatski
+      var r = document.getElementById('rezultat');
+      if (poeni == ukupno) {
+        r.innerHTML = '🏆 ODLICNO! ' + poeni + '/' + ukupno + ' - Pravi naucnik!';
+        r.style.color = '#ffd700';
+      } else if (poeni >= ukupno/2) {
+        r.innerHTML = '👍 Dobro! ' + poeni + '/' + ukupno + ' - Ucis dobro!';
+        r.style.color = '#90ee90';
+      } else {
+        r.innerHTML = '🔁 ' + poeni + '/' + ukupno + ' - Ponovi gradivo!';
+        r.style.color = '#ff6b6b';
+      }
+    }
+  </script>
+</body>
+</html>
